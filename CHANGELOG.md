@@ -2,6 +2,10 @@
 
 ## 正式版本
 
+### v1.2.0 - 2026-12-08
+
+本版本更新站点 SEO 内容与品牌信息。
+
 ### v1.1.2 - 2026-10-26
 
 本版本将中英文手册同步至 SSL Live 官方源站修订号 21.0.8，统一多控制台角色术语并更新 Recall Safe 说明。
@@ -48,7 +52,7 @@
 
 - **首屏加载优化** — 目录、主题数据和当前章节并行加载；正文首次绘制后再在空闲时更新 Service Worker，并预取下一章数据
 - **主题切换稳定性** — 新主题样式完成加载后再替换旧样式，避免切换过程出现短暂的无主题状态
-- **站点命名统一** — 站点与关于页面统一使用“SSL Live 中文操作手册”名称，去掉“数据库”
+- **站点命名统一** — 站点与关于页面统一使用“SSL Live Help 中文操作手册”名称，去掉“数据库”
 
 #### Fixed
 
@@ -65,8 +69,8 @@
 #### Changed
 
 - 修复 page 59 一些内容问题
-- 修复 在某些版本 Safari 上 about-dmt 页面的展开箭头显示不一致的问题
-- 修复 在760px media宽度中，点击目录最下面的about-dmt的链接，不会像点击正常页面一样退出目录
+- 修复 在某些版本 Safari 上 about-rslive 页面的展开箭头显示不一致的问题
+- 修复 在760px media宽度中，点击目录最下面的about-rslive的链接，不会像点击正常页面一样退出目录
 - 修复 如果关键词的内容在没展开的内容里，跳转就无法直接定位到关键词
 
 ### v1.0.0 - 2026-07-21
@@ -140,7 +144,7 @@
 
 #### Changed
 
-- **全量中文内容复核** — 以英文页面为只读基准，复核全部 90 篇中文章节，并对其中 89 篇及 `about-dmt` 独立页面进行定向修订
+- **全量中文内容复核** — 以英文页面为只读基准，复核全部 90 篇中文章节，并对其中 89 篇及 `about-rslive` 独立页面进行定向修订
 - **中英文混排规范化** — 按渲染语义检查文本节点和 HTML 元素边界，统一产品名、界面标签、数字、单位及中英文混排空格；空格统一放在元素标签外
 - **样式语义对齐** — 逐页核对加粗、`label`、Note 与 `notetitle`，仅在中文内容存在对应语义时保留原文样式
 - **链接与章节名称统一** — 规范正文和“实用链接”中的站内链接文字、章节标题及跨页共用表述
@@ -259,7 +263,7 @@
 - **PWA 渐进式 Web 应用支持** — 新增 `manifest.webmanifest`、service worker（`sw.js`）、三组 PWA 图标（192/512/maskable），支持添加至主屏幕和离线回访
 - **PWA 安装按钮** — 工具栏新增"安装应用"按钮，监听 `beforeinstallprompt` 事件，安装后自动隐藏；SW 更新下次进入时自动接管并清理旧缓存
 - **PWA 缓存策略** — 构建哈希同时参与 SW 缓存键计算，预缓存仅保留应用壳与核心元数据；SW 清理仅操作 `ssl-manual-*` 命名空间避免误删其他同源缓存
-- **SEO 预渲染页面** — 为 83 个章节页和独立页面 about-dmt 生成 `dist/seo/<id>.html` 静态 HTML，爬虫直接读取完整正文
+- **SEO 预渲染页面** — 为 83 个章节页和独立页面 about-rslive 生成 `dist/seo/<id>.html` 静态 HTML，爬虫直接读取完整正文
 - **站点地图与爬虫指令** — 生成 `dist/sitemap.xml`（86 条条目，含首页与所有章节）及 `dist/robots.txt`，禁止抓取 `data/` / `themes/` / `src/`
 - **SEO 元标签** — 每页预渲染 HTML 内置 `<title>`、description、OG/Twitter 卡片、canonical、hreflang（zh-CN/x-default）、prev/next 导航、JSON-LD（TechArticle）结构化数据
 - **SEO 审计脚本** — `npm run audit:seo` 检验 28 项指标（robots.txt、sitemap、所有预渲染页标签完整性、standalone 页存在性、SPA 入口标签），阻断式运行
@@ -351,19 +355,19 @@
 
 #### Added
 
-- 新增 `content/zh/pages/about-dmt.html` 关于页面，使用中文介绍项目背景与用途，不参与站点目录与全文搜索索引。
+- 新增 `content/zh/pages/about-rslive.html` 关于页面，使用中文介绍项目背景与用途，不参与站点目录与全文搜索索引。
 - 构建脚本 `scripts/build_static_site.mjs` 新增 `prepareStandaloneDocument()` 函数和独立页面处理流程，页面获得 `standalone: true` 标记，构建时自动排除在 `catalog` 和 `search-index` 之外。
 - 前端 `src/app.js` 新增 `renderStandalonePage()` 渲染函数，独立页面不含翻译徽章、英文原文对照、语言切换按钮以及前/后章节导航。
 - `route()` 逻辑在目录匹配未命中时自动尝试加载独立页面作为回退。
 
 #### Fixed
 
-- 修复 `about.json` 与 `About.json` 在 macOS APFS 不区分大小写下文件名互相覆盖的冲突——独立页面 ID 改为 `about-dmt`，所有引用同步更新。
+- 修复 `about.json` 与 `About.json` 在 macOS APFS 不区分大小写下文件名互相覆盖的冲突——独立页面 ID 改为 `about-rslive`，所有引用同步更新。
 - gitignore 了 /report 目录
 
 #### Changed
 
-- footer 中关于页面的链接路径更新为 `#/page/about-dmt`。
+- footer 中关于页面的链接路径更新为 `#/page/about-rslive`。
 - `docs/ARCHITECTURE.md` 新增「添加独立页面」章节，记录创建步骤与约束条件。
 
 ### b0.6 - 2026-06-14

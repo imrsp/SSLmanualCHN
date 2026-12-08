@@ -21,8 +21,8 @@ PWA 安装和 service worker 只在 `https`、`localhost` 或 `127.0.0.1` 上工
 ```bash
 git switch main
 git pull --ff-only
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 `.github/workflows/release.yml` 会确认标签符合 `vX.Y.Z` 格式且标签提交属于远端 `main`，随后运行完整的 `npm run check`。检查通过后，工作流会：

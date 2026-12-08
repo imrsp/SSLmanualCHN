@@ -118,7 +118,7 @@ standalone 页面特点：
  
  每页包含完整的 SEO 标签：
  
- - `<title>` — 中文标题 `| SSL Live 中文操作手册`
+ - `<title>` — 中文标题 `| SSL Live Help 中文操作手册`
  - `<meta name="description">` — 从正文自动抽取的描述文本
  - `<meta property="og:*">` / `<meta name="twitter:*">` — 社交分享标签
  - `<link rel="canonical">` — 规范 URL
