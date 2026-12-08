@@ -59,7 +59,7 @@ src/index.html            ← SPA 入口模板（SEO 字段由构建注入）
 
 | 标签 | 内容 | 来源 |
 |---|---|---|
-| `<title>` | 中文标题 `\| SSL Live 中文操作手册` | `content/site.json` `pageTitlesZhById` |
+| `<title>` | 中文标题 `\| SSL Live Help 中文操作手册` | `content/site.json` `pageTitlesZhById` |
 | `<meta name="description">` | 正文首段 160 字摘要 | `extractMetaDescription()` 自动抽取 |
 | `<meta name="robots">` | `index, follow`、`noindex, follow` 或 `noindex, nofollow` | 默认 `index`；`content/seo.json` 可配置页面级 `noindexPageIds`；Beta 构建启用全站 noindex |
 | `<meta property="og:title">` | 页面中文标题 | 同 title |
@@ -127,12 +127,12 @@ src/index.html            ← SPA 入口模板（SEO 字段由构建注入）
 当前在 `content/seo.json` 的 `noindexPageIds` 中设为 `noindex, follow` 的页面：
 
 - `About` — 版权和版本历史页，内容价值有限
-- `about-dmt` — 关于本站的 standalone 页
+- `about-rslive` — 关于本站的 standalone 页
 
 如需修改，直接调整 `content/seo.json`：
 
 ```json
-"noindexPageIds": ["About", "about-dmt"]
+"noindexPageIds": ["About", "about-rslive"]
 ```
 
 ### Beta 全站禁止索引

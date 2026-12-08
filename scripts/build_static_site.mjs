@@ -586,7 +586,7 @@ function generatePrerenderPage(pageData, prevPage, nextPage) {
     headline: pageData.titleZh,
     description: description || seoConfig.description,
     author: { "@type": "Organization", name: "Solid State Logic" },
-    publisher: { "@type": "Organization", name: "DMT Club" },
+    publisher: { "@type": "Organization", name: "RS Live Technologies" },
     inLanguage: "zh-CN",
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     about: { "@type": "Thing", name: "SSL Live Console" },

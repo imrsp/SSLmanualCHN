@@ -1,11 +1,10 @@
 {
-  "description": "SSL Live 中文操作手册 — Solid State Logic Live 调音台的完整操作指南，涵盖信号路由、混音、效果器、自动化、Dante 网络、外部控制等全部功能的中文说明。",
-  "keywords": "SSL Live, SSL调音台, SSL说明书, 数字调音台手册, Solid State Logic, 现场扩声, 音频手册, Dante, 调音台教程",
+  "description": "SSL Live Help 中文操作手册 — Solid State Logic Live 调音台的完整说明书，涵盖信号路由、混音、效果器、自动化、Dante 网络、外部控制等全部功能的中文指南。",
+  "keywords": "SSL Live Help, SSL Help, SSL调音台, SSL控台, SSL调音台说明书, SSL调音台手册, SSL调音台设置, SSL效果器, Solid State Logic, 现场扩声, Dante, 调音台教程",
   "url": "https://livehelp.rslive.tech/",
   "ogImage": "pwa-icon-512.png",
-  "defaultLastModified": "2026-07-17",
+  "defaultLastModified": "2026-12-01",
   "noindexPageIds": [
-    "About",
-    "about-dmt"
+    "About"
   ]
 }
