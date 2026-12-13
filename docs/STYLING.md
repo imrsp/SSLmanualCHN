@@ -68,9 +68,9 @@
 
 当前已有主题：
 
+- `rs-live.json`（默认，首屏配色由 `src/styles.css` 中的 `data-preset="rs-live"` 规则提供）
 - `acid.json`
 - `red.json`
-- `blue.json`
 
 ## 构建产物
 
@@ -116,8 +116,8 @@
 
 运行时 `applyTheme()` 会根据当前生效模式把它更新为：
 
-- 深色：`#111513`
-- 浅色：`#f5f6f3`
+- 深色：RS Live 为 `#121720`，其他预设为 `#111513`
+- 浅色：RS Live 为 `#faf7f1`，其他预设为 `#f5f6f3`
 
 ## 浅色模式覆盖
 

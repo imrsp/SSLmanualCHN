@@ -792,10 +792,6 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); color: var(--muted); back
   background: var(--skeleton-fill);
 }
 
-.page-skeleton-header {
-  min-height: 174px;
-}
-
 .skeleton-eyebrow {
   width: min(27%, 230px);
   height: 12px;
@@ -812,14 +808,6 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); color: var(--muted); back
 .skeleton-subtitle {
   width: min(48%, 390px);
   height: 14px;
-}
-
-.skeleton-badge {
-  width: 220px;
-  height: 30px;
-  margin-top: 20px;
-  border: 1px solid var(--line);
-  background: var(--skeleton-surface);
 }
 
 .page-skeleton-content {
@@ -1292,10 +1280,8 @@ details.changelog[open] > summary::before { transform: rotate(90deg); }
   .eyebrow { font-size: 10px; }
   .english-title { font-size: 13px; overflow-wrap: anywhere; }
   .translation-badge { max-width: 100%; white-space: normal; line-height: 1.5; }
-  .page-skeleton-header { min-height: 146px; }
   .skeleton-title { width: 82%; height: 40px; }
   .skeleton-subtitle { width: 62%; }
-  .skeleton-badge { width: 180px; height: 28px; }
   .skeleton-heading { width: 44%; height: 24px; }
   .skeleton-heading-short { width: 36%; }
   .skeleton-media { height: clamp(180px, 56vw, 250px); }
@@ -1893,4 +1879,184 @@ details.changelog[open] > summary::before { transform: rotate(90deg); }
   .lan-document-title { color: #171717; font-size: 17pt; }
   .lan-document-subject { color: #333; }
   .lan-document-version { color: #555; }
+}
+
+/* RS Live default palette. Keep the existing 32px reader grid. */
+@media screen {
+  :root[data-preset="rs-live"] {
+    --_hue: 217;
+    --_hue-link: 217;
+    --_hue-warn: 38;
+    --_hue-error: 12;
+    --black: #121720;
+    --panel: #181c24;
+    --panel-soft: #202736;
+    --line: #323d4e;
+    --ink: #faf7f1;
+    --muted: #99a7ba;
+    --secondary: #c2cbd8;
+    --acid: #7ca6ec;
+    --cyan: #8eb6f6;
+    --amber: #e5cfa5;
+    --red: #e37a5e;
+    --terracotta: #e37a5e;
+    --sage: #8fa899;
+    --brand-accent-text: #121720;
+    --topbar-bg: rgba(24, 28, 36, .96);
+    --sidebar-bg: #181c24;
+    --reader-toolbar-bg: rgba(18, 23, 32, .92);
+    --grid-line-alpha: rgba(149, 179, 224, .061);
+    --grid-line-beta: rgba(149, 179, 224, .046);
+    --_accent-surface: #223654;
+    --_accent-table-header: #202d41;
+    --_accent-glow: rgba(124, 166, 236, .2);
+    --about-glow-r: 124;
+    --about-glow-g: 166;
+    --about-glow-b: 236;
+    --about-label-text: var(--secondary);
+  }
+
+  :root[data-preset="rs-live"][data-theme="light"] {
+    --black: #fdfbf7;
+    --panel: #fffdf9;
+    --panel-soft: #eee9df;
+    --line: #d4d2cc;
+    --ink: #1a2230;
+    --muted: #5d697a;
+    --secondary: #303e51;
+    --acid: #164694;
+    --cyan: #164694;
+    --amber: #7e591b;
+    --red: #ab452b;
+    --terracotta: #c85a3f;
+    --sage: #6e7f74;
+    --outline-shadow: rgba(26, 34, 48, .16);
+    --sidebar-shadow: rgba(26, 34, 48, .18);
+    --brand-accent-text: #faf7f1;
+    --topbar-bg: rgba(255, 253, 249, .94);
+    --sidebar-bg: #f8f6f1;
+    --reader-toolbar-bg: rgba(253, 251, 247, .92);
+    --grid-line-alpha: rgba(41, 74, 119, .067);
+    --grid-line-beta: rgba(41, 74, 119, .054);
+    --_accent-surface: #dae5f5;
+    --_accent-table-header: #e6ebf2;
+    --_accent-glow: rgba(22, 70, 148, .15);
+    --about-glow-r: 22;
+    --about-glow-g: 70;
+    --about-glow-b: 148;
+  }
+  :root[data-preset="rs-live"] .document,
+  :root[data-preset="rs-live"] :is(.nav-section-title, .nav-group-toggle, .nav-link, .outline a) {
+    color: var(--secondary);
+  }
+  :root[data-preset="rs-live"] .document :is(h1, h2, h4, h5, h6, strong, b) { color: var(--ink); }
+  :root[data-preset="rs-live"] .document ::selection {
+    background: var(--_accent-surface);
+    color: var(--ink);
+  }
+  :root[data-preset="rs-live"] .document li::marker { color: var(--acid); }
+  :root[data-preset="rs-live"] .document a :is(strong, b) { color: inherit; }
+  :root[data-preset="rs-live"] :is(.theme-tooltip, .preset-tooltip, #presetOptionTooltip) {
+    box-shadow: 0 4px 16px var(--outline-shadow);
+  }
+  :root[data-preset="rs-live"] .reader-actions button:disabled { color: var(--muted); }
+  :root[data-preset="rs-live"] :is(#presetToggle, #themeToggle, .reader-actions button):is(:hover, :focus-visible):enabled {
+    color: var(--acid);
+    background-color: color-mix(in srgb, var(--acid) 9%, transparent);
+  }
+  :root[data-preset="rs-live"] :is(button, a, summary, .search-toggle input):focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: -2px;
+  }
+  :root[data-preset="rs-live"] .nav-link.active .state,
+  :root[data-preset="rs-live"] .sidebar-about::after {
+    background: var(--terracotta);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--terracotta) 35%, transparent);
+  }
+  :root[data-preset="rs-live"] .status-light {
+    background: var(--sage);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--sage) 45%, transparent);
+  }
+  :root[data-preset="rs-live"] .nav-group-toggle .nav-caret { border-color: var(--muted); }
+  :root[data-preset="rs-live"] .nav-group-toggle:hover .nav-caret { border-color: var(--acid); }
+  :root[data-preset="rs-live"] .nav-group-toggle small,
+  :root[data-preset="rs-live"] .nav-link:not(.active) .state {
+    background: color-mix(in srgb, var(--muted) 38%, var(--sidebar-bg));
+  }
+  :root[data-preset="rs-live"] .translation-badge {
+    color: var(--secondary);
+    border-color: var(--line);
+    background: var(--panel);
+  }
+  :root[data-preset="rs-live"] .translation-badge-dot { color: var(--sage); }
+  :root[data-preset="rs-live"] .search-box input::placeholder { color: var(--muted); }
+  :root[data-preset="rs-live"] .search-toggle input:not(:checked) { background: var(--muted); }
+  :root[data-preset="rs-live"] .search-toggle input::after { background: var(--black); }
+  :root[data-preset="rs-live"] .search-box:focus-within {
+    border-color: var(--acid);
+    box-shadow: 0 0 0 3px var(--_accent-glow);
+  }
+  :root[data-preset="rs-live"] :is(.nav-section, .search-result, .search-box, .document td, .document th, .document img) {
+    border-color: var(--line);
+  }
+  :root[data-preset="rs-live"] :is(.sidebar-footer, .manual-disclosure summary) {
+    background: var(--sidebar-bg);
+  }
+  :root[data-preset="rs-live"] :is(.search-box, .manual-disclosure) {
+    background: var(--black);
+  }
+  :root[data-preset="rs-live"] :is(.nav-link .number, .nav-section-title small) {
+    color: var(--muted);
+  }
+  :root[data-preset="rs-live"] .nav-section-title {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--acid) 5%, var(--sidebar-bg));
+  }
+  :root[data-preset="rs-live"] .manual-nav {
+    scrollbar-color: color-mix(in srgb, var(--muted) 46%, var(--sidebar-bg)) transparent;
+  }
+  :root[data-preset="rs-live"] :is(.nav-link, .nav-section-title, .nav-group-toggle, .search-result, .search-load-more):is(:hover, :focus-visible) {
+    color: var(--acid);
+    background: color-mix(in srgb, var(--acid) 8%, var(--sidebar-bg));
+  }
+  :root[data-preset="rs-live"] .outline::before { color: var(--muted); }
+  :root[data-preset="rs-live"] .outline a:hover { color: var(--acid); }
+  :root[data-preset="rs-live"] .result-excerpt mark {
+    color: var(--acid);
+    background: var(--_accent-surface);
+  }
+  :root[data-preset="rs-live"] .nav-link.active {
+    color: var(--acid);
+    background: var(--_accent-surface);
+  }
+  :root[data-preset="rs-live"] .nav-link.active .number { color: inherit; }
+  :root[data-preset="rs-live"] .manual-disclosure summary:hover,
+  :root[data-preset="rs-live"] .page-navigation button:hover:enabled {
+    color: var(--acid);
+    background: var(--_accent-surface);
+  }
+  :root[data-preset="rs-live"] .document td { background: var(--panel); }
+  :root[data-preset="rs-live"] .document tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--acid) 4%, var(--panel));
+  }
+  :root[data-preset="rs-live"] .document th {
+    color: var(--ink);
+    background: var(--_accent-table-header);
+  }
+  :root[data-preset="rs-live"] .document .label {
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--acid) 24%, var(--line));
+    background: color-mix(in srgb, var(--acid) 6%, var(--panel));
+  }
+  :root[data-preset="rs-live"] .manual-content a {
+    text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  }
+  :root[data-preset="rs-live"] .manual-content a:hover { text-decoration-color: currentColor; }
+  :root[data-preset="rs-live"] .document .notetitle { color: var(--red); }
+  :root[data-preset="rs-live"] .document .note {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--terracotta) 6%, var(--black));
+    border-color: color-mix(in srgb, var(--terracotta) 24%, var(--line));
+    border-left-color: var(--terracotta);
+  }
 }
