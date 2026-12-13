@@ -2,8 +2,8 @@
  * build_theme.mjs — Generate theme CSS from a JSON palette config.
  *
  * Usage:
- *   node scripts/build_theme.mjs < content/themes/blue.json
- *   node scripts/build_theme.mjs content/themes/blue.json
+ *   node scripts/build_theme.mjs < content/themes/rs-live.json
+ *   node scripts/build_theme.mjs content/themes/rs-live.json
  *
  * Reads a theme JSON file (or stdin), outputs a CSS file to stdout
  * that can be saved to dist/themes/{name}.css.

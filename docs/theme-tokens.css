@@ -75,3 +75,69 @@
   --_accent-table-header: hsl(var(--_hue), 12%, 91%);
   --_accent-glow: rgba(140, 198, 63, .25);
 }
+
+/* RS Live default palette. Keep the existing 32px reader grid. */
+@media screen {
+  :root[data-preset="rs-live"] {
+    --_hue: 217;
+    --_hue-link: 217;
+    --_hue-warn: 38;
+    --_hue-error: 12;
+    --black: #121720;
+    --panel: #181c24;
+    --panel-soft: #202736;
+    --line: #323d4e;
+    --ink: #faf7f1;
+    --muted: #99a7ba;
+    --secondary: #c2cbd8;
+    --acid: #7ca6ec;
+    --cyan: #8eb6f6;
+    --amber: #e5cfa5;
+    --red: #e37a5e;
+    --terracotta: #e37a5e;
+    --sage: #8fa899;
+    --brand-accent-text: #121720;
+    --topbar-bg: rgba(24, 28, 36, .96);
+    --sidebar-bg: #181c24;
+    --reader-toolbar-bg: rgba(18, 23, 32, .92);
+    --grid-line-alpha: rgba(149, 179, 224, .061);
+    --grid-line-beta: rgba(149, 179, 224, .046);
+    --_accent-surface: #223654;
+    --_accent-table-header: #202d41;
+    --_accent-glow: rgba(124, 166, 236, .2);
+    --about-glow-r: 124;
+    --about-glow-g: 166;
+    --about-glow-b: 236;
+    --about-label-text: var(--secondary);
+  }
+
+  :root[data-preset="rs-live"][data-theme="light"] {
+    --black: #fdfbf7;
+    --panel: #fffdf9;
+    --panel-soft: #eee9df;
+    --line: #d4d2cc;
+    --ink: #1a2230;
+    --muted: #5d697a;
+    --secondary: #303e51;
+    --acid: #164694;
+    --cyan: #164694;
+    --amber: #7e591b;
+    --red: #ab452b;
+    --terracotta: #c85a3f;
+    --sage: #6e7f74;
+    --outline-shadow: rgba(26, 34, 48, .16);
+    --sidebar-shadow: rgba(26, 34, 48, .18);
+    --brand-accent-text: #faf7f1;
+    --topbar-bg: rgba(255, 253, 249, .94);
+    --sidebar-bg: #f8f6f1;
+    --reader-toolbar-bg: rgba(253, 251, 247, .92);
+    --grid-line-alpha: rgba(41, 74, 119, .067);
+    --grid-line-beta: rgba(41, 74, 119, .054);
+    --_accent-surface: #dae5f5;
+    --_accent-table-header: #e6ebf2;
+    --_accent-glow: rgba(22, 70, 148, .15);
+    --about-glow-r: 22;
+    --about-glow-g: 70;
+    --about-glow-b: 148;
+  }
+}

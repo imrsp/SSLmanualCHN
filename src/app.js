@@ -73,7 +73,11 @@ function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   const effective = getEffectiveTheme();
-  if (document.documentElement.classList.contains("sidebar-open")) {
+  const sidebar = document.documentElement.classList.contains("sidebar-open");
+  if (document.documentElement.dataset.preset === "rs-live") {
+    const styles = getComputedStyle(document.documentElement);
+    meta.content = styles.getPropertyValue(sidebar ? "--sidebar-bg" : "--black").trim();
+  } else if (sidebar) {
     meta.content = effective === "dark" ? "#121613" : "#f0f1ef";
   } else {
     meta.content = effective === "dark" ? "#111513" : "#f5f6f3";
@@ -244,6 +248,8 @@ function setPresetDropdownOpen(open) {
 
 function commitThemePreset(id, persist) {
   state.themePreset = id;
+  document.documentElement.dataset.preset = id;
+  syncThemeColor();
   if (persist) {
     try { localStorage.setItem("ssl-manual-preset", id); } catch (_) {}
   }
@@ -1339,7 +1345,6 @@ function renderPageSkeleton(page) {
           <span class="skeleton-block skeleton-eyebrow"></span>
           <span class="skeleton-block skeleton-title"></span>
           <span class="skeleton-block skeleton-subtitle"></span>
-          <span class="skeleton-block skeleton-badge"></span>
         </header>
         <div class="manual-content page-skeleton-content">
           <span class="skeleton-block skeleton-heading"></span>
@@ -1428,11 +1433,9 @@ function renderPage(page, headingId = "", skipScroll = false, disclosureStates =
       <p class="eyebrow">${escapeHtml(page.sectionZh)} · CHAPTER ${String(page.order).padStart(2, "0")}</p>
       <h1>${escapeHtml(page.titleZh)}</h1>
       <p class="english-title">${escapeHtml(page.title)}</p>
-     <span class="translation-badge">${
-       page.translationStatus === "complete"
-          ? '<span class="translation-badge-dot">●</span> 中文翻译已完成 · 可切换英文原文'
-          : '<span class="translation-badge-dot">△</span> 中文正文翻译进行中 · 当前显示完整英文原文'
-     }</span>
+      ${page.translationStatus === "complete" ? "" : `
+        <span class="translation-badge"><span class="translation-badge-dot">△</span> 中文正文翻译进行中 · 当前显示完整英文原文</span>
+      `}
     </header>
     <div class="manual-content">${state.language === "en" ? page.englishHtml : page.contentHtml}</div>
   `;
@@ -1576,7 +1579,7 @@ async function start() {
 
     state.themes = await themesRequest;
     if (!state.themes || !state.themes.length) {
-      state.themes = [{ id: "acid", label: "SSL 经典绿", color: "#c7ff37", default: true }];
+      state.themes = [{ id: "rs-live", label: "RS Live", color: "#164694", default: true }];
     }
     var def = state.themes.find(function (t) { return t.default; });
     state.defaultTheme = def ? def.id : state.themes[0].id;

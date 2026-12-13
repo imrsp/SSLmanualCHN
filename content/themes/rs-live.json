@@ -1,0 +1,28 @@
+{
+  "name": "rs-live",
+  "label": "RS Live",
+  "description": "RS Live 设计系统",
+  "order": 0.5,
+  "default": true,
+  "author": "RS Livetech",
+  "color": "#164694",
+  "hue": { "primary": 217, "link": 217, "warn": 38, "error": 12 },
+  "dark": {
+    "acid": { "s": 75, "l": 71 },
+    "cyan": { "s": 85, "l": 76 },
+    "amber": { "s": 55, "l": 77 },
+    "red": { "s": 70, "l": 63 }
+  },
+  "light": {
+    "acid": { "s": 74, "l": 33.3 },
+    "cyan": { "s": 74, "l": 33.3 },
+    "amber": { "s": 65, "l": 30 },
+    "red": { "s": 60, "l": 42 }
+  },
+  "brandAccentText": "#121720",
+  "brandAccentTextLight": "#faf7f1",
+  "aboutGlow": {
+    "dark": { "r": 124, "g": 166, "b": 236 },
+    "light": { "r": 22, "g": 70, "b": 148 }
+  }
+}
